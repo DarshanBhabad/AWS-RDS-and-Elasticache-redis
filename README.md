@@ -34,25 +34,27 @@ Implement a **Side-Cache pattern using Redis** to:
 ---
 
 ## 🏗️ Architecture Overview
-Client Request
-│
-▼
-Application (EC2)
-│
-├── Check Redis Cache
-│ │
-│ ├── Cache Hit → Return Fast Response ⚡
-│ │
-│ └── Cache Miss
-│ │
-▼ ▼
-Amazon RDS (Fetch Data)
-│
-▼
-Store in Redis (TTL)
-│
-▼
-Return Response
+
+Client Request  
+│  
+▼  
+Application (EC2)  
+│  
+├── Check Redis Cache  
+│   ├── Cache Hit → Return Fast Response ⚡  
+│   └── Cache Miss  
+│        ▼  
+│     Amazon RDS (Fetch Data)  
+│        ▼  
+│     Store in Redis (TTL)  
+│        ▼  
+│     Return Response  
+
+---
+
+### 🔄 Flow Summary
+
+Client Request | Application (EC2) | Check Redis Cache | Cache Hit → Fast Response ⚡ | Cache Miss → Amazon RDS | Store in Redis (TTL) | Return Response
 
 
 ## ☁️ AWS Services Used
